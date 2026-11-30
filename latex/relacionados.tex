@@ -1,15 +1,4 @@
-\chapter{\label{chap:related}Trabalhos Relacionados}
-
-Este capítulo apresenta trabalhos relacionados ao uso de \textit{fuzzing} na verificação funcional de processadores RISC-V. Os trabalhos foram selecionados por abordarem diferentes aspectos necessários à construção de uma campanha de teste: a exploração de estados internos do RTL e do estado arquitetural, a geração de programas válidos e complexos, a diversificação dos operandos e dos resultados das instruções, a mutação de programas em nível de blocos e a avaliação dos próprios \textit{fuzzers} e dos critérios que os orientam. 
-Os trabalhos estão agrupados pelo aspecto em que cada um mais contribui:
-\begin{itemize}
-    \item a \cref{sec:rel-feedback} apresenta o DifuzzRTL e o ProcessorFuzz, que propõem métricas de realimentação extraídas da execução;
-    \item a \cref{sec:rel-geracao} apresenta o Cascade, o DiveFuzz e o SimFuzz, cuja contribuição está na geração e na mutação dos programas;
-    \item a \cref{sec:rel-avaliacao} apresenta o Encarsia, que avalia os próprios \textit{fuzzers}.
-\end{itemize}
-
-Finalmente, a \cref{sec:compare} compara as abordagens com o trabalho proposto.
-
+% Continuação do capítulo de fundamentação; incluído por background.tex.
 \section{Realimentação extraída da execução}\label{sec:rel-feedback}
 
 Os trabalhos desta seção têm como contribuição principal a métrica que decide quais entradas são preservadas no corpus. Ambos partem de instruções geradas e mutadas individualmente e diferem na origem da métrica: o estado interno do RTL, no DifuzzRTL, e o estado arquitetural, no ProcessorFuzz.

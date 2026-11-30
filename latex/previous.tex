@@ -83,7 +83,9 @@ A \cref{fig:exemplo-blocos} mostra três blocos gerados. Um programa tem em méd
 
 \subsection{Corpus e mutação}\label{sec:previo-gerador-mutacao}
 
-Quando nenhuma fonte guia a exploração, todo programa é gerado do zero: o número de blocos e o tipo e a semente de cada um são sorteados. Quando há realimentação, os programas que não divergem do Sail e trazem novidade nas fontes escolhidas entram no corpus, com a energia calculada pelo \textit{fuzzer} (\cref{sec:bg-fuzzing}). A partir daí, 80\% dos programas são mutações de um pai sorteado em proporção à sua energia, e os demais continuam a ser gerados do zero.
+Um programa novo tem duas origens possíveis. Ele pode ser gerado do zero, isto é, sem partir de nenhum programa anterior: o número de blocos e o tipo e a semente de cada um são sorteados. Ou pode ser obtido por mutação de um programa do corpus, que é chamado de pai do programa resultante.
+
+Quando nenhuma fonte guia a exploração, não há corpus, e todo programa é gerado do zero. Quando há realimentação, os programas que não divergem do Sail e trazem novidade nas fontes escolhidas entram no corpus, com a energia calculada pelo \textit{fuzzer} (\cref{sec:bg-fuzzing}). A partir daí, 80\% dos programas são mutações de um pai, sorteado no corpus em proporção à sua energia, e os demais continuam a ser gerados do zero.
 
 Seis operadores de mutação atuam sobre a lista de blocos: substituição de um bloco por outro, do mesmo tipo ou de um tipo sorteado; inserção de um bloco; remoção de um bloco; troca de posição entre dois blocos; recombinação com o trecho final de outro programa do corpus; e novo sorteio dos valores iniciais dos registradores ou da memória.
 
@@ -106,7 +108,7 @@ O gerador atual tem quatro limitações, a maior parte delas evidenciada pelos e
 Um \textit{fuzzer} orientado por cobertura depende de um sinal que indique se um programa exercitou algo ainda não observado (\cref{sec:bg-fuzzing}). O Encarsia \citep{Bolcskei:2025:Encarsia} mostrou que essa escolha não pode ser presumida: as métricas de dois \textit{fuzzers} conhecidos não alteraram o conjunto de falhas que eles encontraram. Por isso, cinco alternativas foram levantadas e instrumentadas, de modo que todas sejam registradas em cada execução e possam ser comparadas sobre os mesmos programas.
 
 \begin{enumerate}
-    \item \textbf{Sem realimentação:} Cada programa é gerado do zero, e nenhuma informação da execução influencia o seguinte. Essa alternativa é a linha de base: como \textit{fuzzers} sem realimentação encontraram as mesmas falhas que suas versões guiadas \citep{Bolcskei:2025:Encarsia}, um sinal só se justifica se superar a geração aleatória.
+    \item \textbf{Sem realimentação:} Cada programa é gerado do zero (\cref{sec:previo-gerador-mutacao}), e nenhuma informação da execução influencia o seguinte. Essa alternativa é a linha de base: como \textit{fuzzers} sem realimentação encontraram as mesmas falhas que suas versões guiadas \citep{Bolcskei:2025:Encarsia}, um sinal só se justifica se superar a geração aleatória.
 
     \item \textbf{Cobertura de código do SystemVerilog:} O Verilator registra quais linhas e ramos do RTL foram avaliados. É o sinal disponível sem esforço adicional na infraestrutura do RS5 e representa as métricas estruturais: mede o que está escrito no código, e não as situações em que o processador se encontrou.
 
@@ -165,7 +167,7 @@ As fontes são capturadas por módulos SystemVerilog ligados ao RS5 pela constru
 
 \section{Experimentos}\label{sec:previo-exp}
 
-Os experimentos usaram o RS5 na configuração RV32IM com Zicsr e Zihpm, modos de máquina e de usuário, predição de desvios e encaminhamento habilitados, fila de duas instruções e memória de dados com dois ciclos de latência, escolhida por ativar o \textit{stall}. Foram executados cerca de 1,8 milhão de programas em três campanhas: duas com rodadas de 8.000 programas, para comparar as fontes e os geradores, e uma com rodadas de 200.000 programas, para observar a saturação. Os grupos principais foram repetidos com três sementes. Entre as rodadas de uma comparação, o gerador e a semente são mantidos, e apenas a fonte que guia a exploração muda. O objetivo desses experimentos é comparar as fontes, e não avaliar o \textit{fuzzer} final: o gerador e as mutações utilizados são provisórios.
+Os experimentos usaram o RS5 na configuração RV32IM com Zicsr e Zihpm, modos de máquina e de usuário, predição de desvios e encaminhamento habilitados, fila de duas instruções e memória de dados com dois ciclos de latência, escolhida por ativar o \textit{stall}. Foram executados cerca de 1,8 milhão de programas em três campanhas: duas com rodadas de 8.000 programas, para comparar as fontes e os geradores, e uma com rodadas de 200.000 programas, para observar a saturação. O número de programas executados em uma rodada é chamado, daqui em diante, de orçamento. Os grupos principais foram repetidos com três sementes. Entre as rodadas de uma comparação, o gerador e a semente são mantidos, e apenas a fonte que guia a exploração muda. O objetivo desses experimentos é comparar as fontes, e não avaliar o \textit{fuzzer} final: o gerador e as mutações utilizados são provisórios.
 
 \subsection{Saturação das fontes}\label{sec:previo-sat}
 
